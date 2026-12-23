@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>велопункт</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="shell head">
+    <div><h1>велопункт</h1><p>рабочее место проката</p></div>
+    <nav><a href="#inventory">велосипеды</a><a href="#booking">новая выдача</a><a href="#summary">отчёт</a></nav>
+</div>
+</header>
+<main class="shell">
+<h2 class="main-title">выдача велосипедов</h2>
+<p class="intro">выберите велосипед из каталога, заполните данные клиента и оформите прокат</p>
+<div class="columns">
+<section id="inventory" class="box">
+  <h2>велосипеды <span class="count" id="shown">20</span></h2>
+  <div class="filter">
+    <label>поиск<input id="search" type="search" placeholder="название или номер"></label>
+    <label>доступность<select id="status"><option value="">все</option><option>свободен</option><option>занят</option></select></label>
+    <button id="clear" class="secondary" type="button">сбросить</button>
+  </div>
+  <div class="list">
+    <table class="inventory">
+      <thead><tr><th></th><th>номер</th><th>модель</th><th>сутки</th><th>статус</th></tr></thead>
+      <tbody id="bike-rows"><tr><td><input type="checkbox" aria-label="velo-001" value="1" form="order-form"></td><td>velo-001</td><td>город 1<small>рама M, городской</small></td><td>450 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-002" value="2" form="order-form"></td><td>velo-002</td><td>город 2<small>рама L, городской</small></td><td>500 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-003" value="3" form="order-form"></td><td>velo-003</td><td>город 3<small>рама S, городской</small></td><td>450 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-004" value="4" form="order-form"></td><td>velo-004</td><td>город 4<small>рама XL, городской</small></td><td>550 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-005" value="5" form="order-form"></td><td>velo-005</td><td>горный 1<small>рама M, горный</small></td><td>650 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-006" value="6" form="order-form"></td><td>velo-006</td><td>горный 2<small>рама L, горный</small></td><td>700 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-007" value="7" form="order-form"></td><td>velo-007</td><td>горный 3<small>рама M, горный</small></td><td>680 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-008" value="8" form="order-form"></td><td>velo-008</td><td>горный 4<small>рама S, горный</small></td><td>600 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-009" value="9" form="order-form"></td><td>velo-009</td><td>горный 5<small>рама XL, горный</small></td><td>750 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-010" value="10" form="order-form"></td><td>velo-010</td><td>детский 1<small>рама XS, детский</small></td><td>300 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-011" value="11" form="order-form"></td><td>velo-011</td><td>детский 2<small>рама S, детский</small></td><td>350 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-012" value="12" form="order-form"></td><td>velo-012</td><td>детский 3<small>рама XS, детский</small></td><td>320 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-013" value="13" form="order-form"></td><td>velo-013</td><td>электро 1<small>рама M, электро</small></td><td>1200 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-014" value="14" form="order-form"></td><td>velo-014</td><td>электро 2<small>рама L, электро</small></td><td>1400 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-015" value="15" form="order-form"></td><td>velo-015</td><td>электро 3<small>рама M, электро</small></td><td>1300 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-016" value="16" form="order-form"></td><td>velo-016</td><td>электро 4<small>рама S, электро</small></td><td>1100 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-017" value="17" form="order-form"></td><td>velo-017</td><td>турист 1<small>рама M, городской</small></td><td>550 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-018" value="18" form="order-form"></td><td>velo-018</td><td>турист 2<small>рама L, городской</small></td><td>600 ₽</td><td><span class="state free">свободен</span></td></tr><tr><td><input type="checkbox" aria-label="velo-019" value="19" form="order-form"></td><td>velo-019</td><td>складной 1<small>рама S, городской</small></td><td>400 ₽</td><td><span class="state busy">занят</span></td></tr><tr><td><input type="checkbox" aria-label="velo-020" value="20" form="order-form"></td><td>velo-020</td><td>складной 2<small>рама M, городской</small></td><td>420 ₽</td><td><span class="state free">свободен</span></td></tr></tbody>
+    </table>
+  </div>
+</section>
+<section id="booking" class="box">
+  <h2>новая выдача</h2>
+  <form id="order-form">
+    <label>клиент<select id="rider" required><option value="">выберите клиента</option><option value="1">Никита Орлов</option><option value="2">Анна Фомина</option><option value="3">Илья Котов</option><option value="4">Дарья Соколова</option><option value="5">Павел Юдин</option><option value="6">Полина Ким</option><option value="7">Артём Лебедев</option><option value="8">Мария Громова</option><option value="9">Семён Павлов</option><option value="10">Алина Зайцева</option><option value="11">Владимир Романов</option><option value="12">Ольга Морозова</option><option value="13">Кирилл Крылов</option><option value="14">Вера Волкова</option><option value="15">Пётр Федоров</option><option value="16">Ирина Уварова</option><option value="17">Михаил Данилов</option><option value="18">Елена Белова</option><option value="19">Тимур Егоров</option><option value="20">Софья Лукина</option><option value="21">Иван Белов</option><option value="22">Олег Баранов</option><option value="23">Руслан Серов</option><option value="24">Лидия Фролова</option></select></label>
+    <label>оператор<select id="employee" required><option value="">выберите оператора</option><option value="1">Алексей Нестеров</option><option value="2">Виктория Миронова</option><option value="3">Денис Козлов</option><option value="4">Яна Рыбакова</option><option value="5">Роман Петров</option><option value="6">Леонид Егоров</option><option value="7">Алёна Кузнецова</option><option value="8">Руслан Иванов</option><option value="9">Егор Лазарев</option><option value="10">Оксана Литвинова</option><option value="11">Глеб Новиков</option><option value="12">Наталья Исаева</option><option value="13">Станислав Сидоров</option><option value="14">Арина Макарова</option><option value="15">Дмитрий Калинин</option><option value="16">Юлия Рудина</option><option value="17">Олег Панов</option><option value="18">Максим Фомин</option><option value="19">Александр Савин</option><option value="20">Лада Смирнова</option></select></label>
+    <label>начало проката<input id="start" type="datetime-local" value="2026-12-02T12:00" required></label>
+    <label>срок возврата<input id="end" type="datetime-local" value="2026-12-04T12:00" required></label>
+    <p id="chosen" aria-live="polite">велосипедов выбрано: 0</p>
+    <div class="estimate" id="estimate">тариф: 0 ₽/сутки</div>
+    <button type="submit" id="submit" disabled>оформить выдачу</button>
+    <p id="message" role="status">заполните данные и выберите велосипеды</p>
+  </form>
+  <div class="stats"><strong>выдач:</strong> <span id="orders-count">28</span><br><strong>позиций:</strong> <span id="items-count">34</span></div>
+</section>
+</div>
+<section id="summary" class="box report">
+  <h2>отчёт за ноябрь 2026</h2>
+  <p>операторы, оформившие не менее трёх выдач</p>
+  <table><thead><tr><th>месяц</th><th>оператор</th><th>номер</th><th>выдач</th></tr></thead>
+  <tbody><tr><td>11.2026</td><td>Алексей Нестеров</td><td>1</td><td>7</td></tr><tr><td>11.2026</td><td>Виктория Миронова</td><td>2</td><td>7</td></tr><tr><td>11.2026</td><td>Денис Козлов</td><td>3</td><td>5</td></tr></tbody></table>
+</section>
+</main>
+<footer class="shell">учебный проект. данные демонстрационные.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
