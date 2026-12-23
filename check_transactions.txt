@@ -1,0 +1,49 @@
+
+PostgreSQL stand-alone backend 19.0
+backend> 	 1: id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: rider_id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 3: staff_id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 4: start_at	(typeid = 1114, len = 8, typmod = -1, byval = t)
+	 5: planned_end	(typeid = 1114, len = 8, typmod = -1, byval = t)
+	----
+backend> backend> backend> backend> backend> 	 1: id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: tag	(typeid = 1043, len = -1, typmod = 16, byval = f)
+	 3: fixed_price	(typeid = 1700, len = -1, typmod = 524294, byval = f)
+	----
+	 1: id = "101"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: tag = "velo-035"	(typeid = 1043, len = -1, typmod = 16, byval = f)
+	 3: fixed_price = "1300.00"	(typeid = 1700, len = -1, typmod = 524294, byval = f)
+	----
+	 1: id = "101"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: tag = "velo-036"	(typeid = 1043, len = -1, typmod = 16, byval = f)
+	 3: fixed_price = "1100.00"	(typeid = 1700, len = -1, typmod = 524294, byval = f)
+	----
+backend> 	 1: id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: rider_id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 3: staff_id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 4: start_at	(typeid = 1114, len = 8, typmod = -1, byval = t)
+	 5: planned_end	(typeid = 1114, len = 8, typmod = -1, byval = t)
+	----
+backend> backend> backend> 	 1: id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: rider_id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 3: staff_id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 4: start_at	(typeid = 1114, len = 8, typmod = -1, byval = t)
+	 5: planned_end	(typeid = 1114, len = 8, typmod = -1, byval = t)
+	----
+	 1: id = "102"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: rider_id = "9"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 3: staff_id = "3"	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 4: start_at = "2026-12-02 13:00:00"	(typeid = 1114, len = 8, typmod = -1, byval = t)
+	 5: planned_end = "2026-12-03 13:00:00"	(typeid = 1114, len = 8, typmod = -1, byval = t)
+	----
+backend> 2026-12-23 08:32:42.399 CET [15] ERROR:  insert or update on table "order_bikes" violates foreign key constraint "order_bikes_bike_id_fkey"
+2026-12-23 08:32:42.399 CET [15] DETAIL:  Key (bike_id)=(99999) is not present in table "bikes".
+2026-12-23 08:32:42.399 CET [15] STATEMENT:  insert into order_bikes(order_id,bike_id,fixed_price)
+	values (102,99999,700);
+	
+backend> backend> 	 1: id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 2: rider_id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 3: staff_id	(typeid = 23, len = 4, typmod = -1, byval = t)
+	 4: start_at	(typeid = 1114, len = 8, typmod = -1, byval = t)
+	 5: planned_end	(typeid = 1114, len = 8, typmod = -1, byval = t)
+	----

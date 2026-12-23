@@ -1,0 +1,118 @@
+
+PostgreSQL stand-alone backend 19.0
+backend> backend> backend> backend> 	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Sort  (cost=2246.67..2246.69 rows=9 width=51) (actual time=5.064..5.065 rows=3.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Sort Key: (count(*)) DESC, s.id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Sort Method: quicksort  Memory: 25kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=1475 dirtied=1 written=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  GroupAggregate  (cost=2245.87..2246.53 rows=9 width=51) (actual time=5.052..5.056 rows=3.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Group Key: (date_trunc('month'::text, o.start_at)), s.id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Filter: (count(*) >= 3)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Rows Removed by Filter: 7"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=1472 dirtied=1 written=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Sort  (cost=2245.87..2245.94 rows=26 width=47) (actual time=5.043..5.044 rows=26.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Sort Key: (date_trunc('month'::text, o.start_at)), s.id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Sort Method: quicksort  Memory: 26kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared hit=1472 dirtied=1 written=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              ->  Nested Loop  (cost=0.00..2245.26 rows=26 width=47) (actual time=0.074..5.036 rows=26.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Join Filter: (s.id = o.staff_id)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Rows Removed by Join Filter: 59"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Buffers: shared hit=1472 dirtied=1 written=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    ->  Seq Scan on orders o  (cost=0.00..2236.42 rows=26 width=12) (actual time=0.065..5.018 rows=26.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Filter: ((start_at >= '2026-11-01 00:00:00'::timestamp without time zone) AND (start_at < '2026-12-01 00:00:00'::timestamp without time zone))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Rows Removed by Filter: 100002"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Buffers: shared hit=1471 dirtied=1 written=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    ->  Materialize  (cost=0.00..1.30 rows=20 width=31) (actual time=0.000..0.000 rows=3.27 loops=26)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Storage: Memory  Maximum Storage: 17kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Buffers: shared hit=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          ->  Seq Scan on staff s  (cost=0.00..1.20 rows=20 width=31) (actual time=0.002..0.003 rows=10.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                                Buffers: shared hit=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning:"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=110 read=5"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.349 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 5.156 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+backend> backend> 	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Sort  (cost=12.47..12.50 rows=13 width=51) (actual time=0.042..0.043 rows=3.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Sort Key: (count(*)) DESC, s.id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Sort Method: quicksort  Memory: 25kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=4"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  HashAggregate  (cost=11.65..12.23 rows=13 width=51) (actual time=0.037..0.038 rows=3.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Group Key: date_trunc('month'::text, o.start_at), s.id"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Filter: (count(*) >= 3)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Batches: 1  Memory Usage: 32kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Rows Removed by Filter: 7"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=4"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Hash Join  (cost=1.74..11.37 rows=38 width=47) (actual time=0.021..0.028 rows=26.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Hash Cond: (o.staff_id = s.id)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared hit=4"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              ->  Index Scan using orders_start_idx on orders o  (cost=0.29..9.70 rows=38 width=12) (actual time=0.004..0.006 rows=26.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Index Cond: ((start_at >= '2026-11-01 00:00:00'::timestamp without time zone) AND (start_at < '2026-12-01 00:00:00'::timestamp without time zone))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Index Searches: 1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Buffers: shared hit=3"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              ->  Hash  (cost=1.20..1.20 rows=20 width=31) (actual time=0.011..0.011 rows=20.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Buckets: 1024  Batches: 1  Memory Usage: 10kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    Buffers: shared hit=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                    ->  Seq Scan on staff s  (cost=0.00..1.20 rows=20 width=31) (actual time=0.006..0.007 rows=20.00 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "                          Buffers: shared hit=1"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning:"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=29 read=4"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.275 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 0.077 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
