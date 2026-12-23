@@ -1,0 +1,37 @@
+
+PostgreSQL stand-alone backend 19.0
+backend> 	 1: table_name	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: count	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "bike_types"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "20"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "bikes"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "36"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "riders"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "24"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "staff"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "20"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "orders"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "28"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "order_bikes"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "34"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+backend> 2026-12-23 08:32:42.321 CET [12] ERROR:  new row for relation "bike_types" violates check constraint "bike_types_price_per_day_check"
+2026-12-23 08:32:42.321 CET [12] DETAIL:  Failing row contains (21, проверка, горный, M, -100.00).
+2026-12-23 08:32:42.321 CET [12] STATEMENT:  insert into bike_types(title, kind, frame_size, price_per_day)
+	values ('проверка', 'горный', 'M', -100);
+	
+backend> 2026-12-23 08:32:42.321 CET [12] ERROR:  insert or update on table "bikes" violates foreign key constraint "bikes_type_id_fkey"
+2026-12-23 08:32:42.321 CET [12] DETAIL:  Key (type_id)=(99999) is not present in table "bike_types".
+2026-12-23 08:32:42.321 CET [12] STATEMENT:  insert into bikes(type_id, tag) values (99999, 'bad-001');
+	
+backend> 2026-12-23 08:32:42.322 CET [12] ERROR:  duplicate key value violates unique constraint "active_bike"
+2026-12-23 08:32:42.322 CET [12] DETAIL:  Key (bike_id)=(19) already exists.
+2026-12-23 08:32:42.322 CET [12] STATEMENT:  insert into order_bikes(order_id,bike_id,fixed_price)
+	values (28,19,450);
+	
