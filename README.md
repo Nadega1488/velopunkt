@@ -39,3 +39,64 @@ PK - первичный ключ, FK - внешний ключ, NN - not null.
 ## данные
 
 Все имена, номера и данные проката придуманы для демонстрации. Порядок выполнения следующих частей: schema.sql, seed.sql, затем запросы и проверки. В psql запускать из папки проекта. Для каждой серии проверок создавать отдельную пустую базу, чтобы результаты предыдущих операций не влияли на отчёты.
+
+
+## создание базы (дз 2)
+
+```sh
+createdb velopunkt
+psql -d velopunkt -v ON_ERROR_STOP=1 -f schema.sql
+psql -d velopunkt -v ON_ERROR_STOP=1 -f seed.sql
+psql -d velopunkt -f check_schema.sql
+```
+
+20 типов, 36 велосипедов, 24 клиента, 20 операторов, 28 выдач и 34 позиции. Проверки отрицательной цены, отсутствующего внешнего ключа и повторной выдачи занятого велосипеда приводят к ожидаемым ошибкам. Проверено на PostgreSQL; вывод в check_schema.txt. Запускать ошибки отдельными командами с autocommit.
+
+## er-диаграмма
+
+```mermaid
+erDiagram
+  bike_types ||--o{ bikes : type
+  riders ||--o{ orders : rents
+  staff ||--o{ orders : registers
+  orders ||--|{ order_bikes : includes
+  bikes ||--o{ order_bikes : contains
+  bike_types {
+    int id PK
+    varchar title UK
+    varchar kind
+    varchar frame_size
+    numeric price_per_day
+  }
+  bikes {
+    int id PK
+    int type_id FK
+    varchar tag UK
+  }
+  riders {
+    int id PK
+    varchar name
+    varchar phone UK
+  }
+  staff {
+    int id PK
+    varchar name
+    varchar badge UK
+  }
+  orders {
+    int id PK
+    int rider_id FK
+    int staff_id FK
+    timestamp start_at
+    timestamp planned_end
+  }
+  order_bikes {
+    int id PK
+    int order_id FK
+    int bike_id FK
+    numeric fixed_price
+    timestamp actual_end
+  }
+```
+
+Велосипеды одного типа имеют одинаковые свойства, но разные номера. У клиента может быть несколько заказов, в каждом заказе - несколько позиций.
